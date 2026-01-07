@@ -119,6 +119,22 @@ describe('Container components', () => {
       }).not.toThrow()
       expect(blocks).toStrictEqual([])
     })
+
+    it('accepts rich_text block as raw JSON', () => {
+      const richTextBlock = {
+        type: 'rich_text',
+        elements: [
+          {
+            type: 'rich_text_section',
+            elements: [{ type: 'text', text: 'Hello' }],
+          },
+        ],
+      }
+
+      expect(<Blocks>{richTextBlock as any}</Blocks>).toStrictEqual([
+        richTextBlock,
+      ])
+    })
   })
 
   describe('<Modal>', () => {

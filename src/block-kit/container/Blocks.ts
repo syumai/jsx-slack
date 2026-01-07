@@ -31,6 +31,7 @@ import {
  * - `<Video>` (`<video>`)
  * - `<File>`
  * - `<Call>`
+ * - `rich_text` block (raw JSON only)
  *
  * And these input components (Require defining `label` prop):
  *
@@ -76,6 +77,7 @@ export const Blocks: BuiltInComponent<BlocksProps> = generateBlocksContainer({
     header: true,
     image: true,
     input: true,
+    rich_text: true,
     section: generateSectionValidator(availableSectionAccessoryTypes),
     video: true,
   },
